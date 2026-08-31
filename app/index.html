@@ -351,6 +351,38 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
   .splash-icon-wrap, .splash-text, .splash-tagline, .splash-credit{ animation:none !important; opacity:1 !important; transform:none !important; }
   .splash-credit{ translate:-50% 0; }
 }
+
+.lang-select{ position:absolute; top:20px; right:20px; }
+.lang-toggle{
+  width:38px; height:38px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--panel); border:1px solid var(--border); cursor:pointer;
+  transition:background .22s var(--ease), border-color .22s var(--ease), transform .22s var(--ease);
+}
+.lang-toggle:hover{ border-color:var(--accent-soft-2); background:var(--accent-soft); transform:translateY(-1px); }
+.lang-toggle svg{ width:17px; height:17px; stroke:var(--text-2); }
+.lang-toggle:hover svg{ stroke:var(--accent); }
+.lang-menu{
+  position:absolute; top:46px; right:0; min-width:168px; max-height:280px; overflow-y:auto;
+  background:var(--panel); border:1px solid var(--border); border-radius:14px;
+  padding:6px; box-shadow:var(--shadow);
+  opacity:0; pointer-events:none; transform:translateY(-6px) scale(.97); transform-origin:top right;
+  transition:opacity .18s var(--ease), transform .18s var(--ease);
+  z-index:20;
+}
+.lang-select.open .lang-menu{ opacity:1; pointer-events:auto; transform:translateY(0) scale(1); }
+.lang-opt{
+  display:block; width:100%; text-align:left; padding:9px 12px; border-radius:9px;
+  font-family:var(--font-display); font-size:12.5px; font-weight:600; color:var(--text-1);
+  background:transparent; border:none; cursor:pointer;
+  transition:background .16s var(--ease);
+}
+.lang-opt:hover{ background:var(--panel-hover); }
+.lang-opt.is-active{ color:var(--accent); background:var(--accent-soft); }
+[dir="rtl"] .lang-select{ right:auto; left:20px; }
+[dir="rtl"] .lang-menu{ right:auto; left:0; transform-origin:top left; }
+[dir="rtl"] .lang-opt{ text-align:right; }
+[dir="rtl"] .theme-toggle{ left:auto; right:20px; }
 </style>
 </head>
 <body>
@@ -361,8 +393,8 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
     <img class="logo-dark" src="assets/logo/Logo_Dark.png" alt="">
   </div>
   <div class="splash-text">SnapRes</div>
-  <div class="splash-tagline">Instant Resolution Switching For Stretched Res</div>
-  <div class="splash-credit">Made by bku</div>
+  <div class="splash-tagline" data-i18n="splash_tagline">Instant Resolution Switching For Stretched Res</div>
+  <div class="splash-credit" data-i18n="made_by">Made by bku</div>
 </div>
 
 <div id="ambientBg"></div>
@@ -376,17 +408,24 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
       </div>
 
+      <div class="lang-select" id="langSelect">
+        <div class="lang-toggle" id="langToggle" title="Change language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 6 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-6-3.8-9s1.3-6.3 3.8-9z"/></svg>
+        </div>
+        <div class="lang-menu" id="langMenu"></div>
+      </div>
+
       <div class="brandmark">
         <img class="logo-light" src="assets/logo/Logo_Main.png" alt="SnapRes">
         <img class="logo-dark" src="assets/logo/Logo_Dark.png" alt="SnapRes">
       </div>
       <h1 class="title">SnapRes</h1>
-      <div class="credit" id="creditLink">Made by bku</div>
-      <div class="subtitle">Instant Resolution Switching For Stretched Res</div>
+      <div class="credit" id="creditLink" data-i18n="made_by">Made by bku</div>
+      <div class="subtitle" data-i18n="splash_tagline">Instant Resolution Switching For Stretched Res</div>
 
-      <div class="eyebrow">Before You Switch</div>
+      <div class="eyebrow" data-i18n="eyebrow_before_switch">Before You Switch</div>
       <div class="btn-row" style="margin-bottom:22px;">
-        <div class="btn" data-modal="setup">Setup</div>
+        <div class="btn" data-modal="setup" data-i18n="btn_setup">Setup</div>
       </div>
     </div>
 
@@ -395,7 +434,7 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
       <div class="msg" id="mainStatus"><div class="msg-text" id="mainStatusText"></div></div>
 
       <div class="panel">
-        <div class="panel-label"><span>True Stretch Resolutions</span></div>
+        <div class="panel-label"><span data-i18n="panel_stretch">True Stretch Resolutions</span></div>
         <div class="res-grid" id="stretchGrid"></div>
 
         <div class="driver-card" id="driverCard" data-status="checking">
@@ -412,16 +451,16 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
       </div>
 
       <div class="panel">
-        <div class="panel-label"><span>Revert Back</span></div>
+        <div class="panel-label"><span data-i18n="panel_revert">Revert Back</span></div>
         <div class="res-grid" id="revertGrid"></div>
       </div>
 
       <div class="panel">
-        <div class="panel-label"><span>Custom Resolution</span></div>
+        <div class="panel-label"><span data-i18n="panel_custom">Custom Resolution</span></div>
         <div class="custom-row">
           <input class="custom-input" id="customInput" placeholder="1280x1080" />
-          <div class="custom-btn" id="applyBtn"><span class="wave"></span><span class="ring"><svg viewBox="0 0 40 40"><rect class="bar" x="17" y="2" width="6" height="12" rx="3"/><rect class="bar" x="17" y="26" width="6" height="12" rx="3"/><rect class="bar" x="2" y="17" width="12" height="6" rx="3"/><rect class="bar" x="26" y="17" width="12" height="6" rx="3"/></svg></span><span class="btn-label">Apply</span></div>
-          <div class="custom-btn hidden" id="saveProfileBtn"><span class="wave"></span><span class="ring"><svg viewBox="0 0 40 40"><rect class="bar" x="17" y="2" width="6" height="12" rx="3"/><rect class="bar" x="17" y="26" width="6" height="12" rx="3"/><rect class="bar" x="2" y="17" width="12" height="6" rx="3"/><rect class="bar" x="26" y="17" width="12" height="6" rx="3"/></svg></span><span class="btn-label">Save Profile</span></div>
+          <div class="custom-btn" id="applyBtn"><span class="wave"></span><span class="ring"><svg viewBox="0 0 40 40"><rect class="bar" x="17" y="2" width="6" height="12" rx="3"/><rect class="bar" x="17" y="26" width="6" height="12" rx="3"/><rect class="bar" x="2" y="17" width="12" height="6" rx="3"/><rect class="bar" x="26" y="17" width="12" height="6" rx="3"/></svg></span><span class="btn-label" data-i18n="btn_apply">Apply</span></div>
+          <div class="custom-btn hidden" id="saveProfileBtn"><span class="wave"></span><span class="ring"><svg viewBox="0 0 40 40"><rect class="bar" x="17" y="2" width="6" height="12" rx="3"/><rect class="bar" x="17" y="26" width="6" height="12" rx="3"/><rect class="bar" x="2" y="17" width="12" height="6" rx="3"/><rect class="bar" x="26" y="17" width="12" height="6" rx="3"/></svg></span><span class="btn-label" data-i18n="btn_save_profile">Save Profile</span></div>
         </div>
       </div>
 
@@ -430,7 +469,7 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
 
       <div class="panel" id="profilesPanel">
         <div class="panel-label">
-          <span id="profilesLabel">Saved Profiles</span>
+          <span id="profilesLabel" data-i18n="profiles_label">Saved Profiles</span>
           <div class="profiles-head-right" id="profilesHeadRight">
             <div class="clear-trigger" id="clearTrigger">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
@@ -446,8 +485,8 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
     <div class="footer">
       <div class="version-tag">v2.0.0</div>
       <div class="btn-row">
-        <div class="btn" data-modal="credits">Credits</div>
-        <div class="btn" data-modal="about">About</div>
+        <div class="btn" data-modal="credits" data-i18n="btn_credits">Credits</div>
+        <div class="btn" data-modal="about" data-i18n="btn_about">About</div>
       </div>
     </div>
 
@@ -456,9 +495,9 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
 
 <div class="overlay" id="overlay-setup">
   <div class="modal">
-    <div class="modal-head"><h3>Before You Switch</h3><div class="modal-close" data-close="setup">&times;</div></div>
+    <div class="modal-head"><h3 data-i18n="setup_modal_title">Before You Switch</h3><div class="modal-close" data-close="setup">&times;</div></div>
     <div class="modal-body">
-      <div class="modal-sub">A few things need to be set up for stretched res to actually work in-game.</div>
+      <div class="modal-sub" data-i18n="modal_setup_sub">A few things need to be set up for stretched res to actually work in-game.</div>
       <div id="setupNotes"></div>
     </div>
   </div>
@@ -466,16 +505,16 @@ h1.title{ font-family:var(--font-display); font-weight:900; font-size:34px; lett
 
 <div class="overlay" id="overlay-about">
   <div class="modal">
-    <div class="modal-head"><h3>About SnapRes</h3><div class="modal-close" data-close="about">&times;</div></div>
+    <div class="modal-head"><h3 data-i18n="about_modal_title">About SnapRes</h3><div class="modal-close" data-close="about">&times;</div></div>
     <div class="modal-body" id="aboutBody"></div>
   </div>
 </div>
 
 <div class="overlay" id="overlay-credits">
   <div class="modal">
-    <div class="modal-head"><h3>Credits</h3><div class="modal-close" data-close="credits">&times;</div></div>
+    <div class="modal-head"><h3 data-i18n="credits_modal_title">Credits</h3><div class="modal-close" data-close="credits">&times;</div></div>
     <div class="modal-body">
-      <div class="credits-text">SnapRes was built and is maintained by bku.
+      <div class="credits-text" data-i18n="credits_text">SnapRes was built and is maintained by bku.
 
 If you've got questions, suggestions, or just want to see what else is in the works, the links below are the best places to catch up.</div>
       <div class="social-links">
@@ -484,7 +523,7 @@ If you've got questions, suggestions, or just want to see what else is in the wo
         <div class="social-btn" id="ghBtn2"><img src="assets/icons/github.png" alt="">GitHub</div>
       </div>
       <div class="support-card">
-        <p>SnapRes is free and always will be. If it saved you some time and you feel like tossing a couple bucks my way, my PayPal email is below. It's never expected, but always appreciated.</p>
+        <p data-i18n="support_text">SnapRes is free and always will be. If it saved you some time and you feel like tossing a couple bucks my way, my PayPal email is below. It's never expected, but always appreciated.</p>
         <div class="email-chip" id="emailChip">saywhatevl@Gmail.com &nbsp;⧉</div>
       </div>
     </div>
@@ -494,10 +533,11 @@ If you've got questions, suggestions, or just want to see what else is in the wo
 <div class="toast" id="toast"></div>
 
 <div class="clear-popup" id="clearPopup">
-  <button id="selectToDeleteBtn">Select to Delete</button>
-  <button class="danger" id="clearAllBtn">Clear All</button>
+  <button id="selectToDeleteBtn" data-i18n="select_to_delete">Select to Delete</button>
+  <button class="danger" id="clearAllBtn" data-i18n="clear_all">Clear All</button>
 </div>
 
+<script src="assets/js/i18n.js"></script>
 <script>
 (function(){
   const splash = document.getElementById('splashOverlay');
@@ -519,7 +559,7 @@ async function callBridge(fn, fallback){
   try{ return await fn(); }
   catch(err){
     console.error('[SnapRes] Bridge call failed:', err);
-    showToast('Something went wrong, check the console (Ctrl+Shift+I)');
+    showToast(window.SnapResI18N.t('bridge_error_toast'));
     return fallback;
   }
 }
@@ -577,11 +617,12 @@ const STRETCH_LIST = [["1920x1440",1920,1440],["1440x1080",1440,1080],["1600x108
 const REVERT_LIST  = [["1920x1080",1920,1080],["2560x1440",2560,1440],["3840x2160",3840,2160]];
 
 async function simulateSetResolution(w,h){
+  const t = window.SnapResI18N.t;
   const result = await Bridge.applyResolution(w,h);
   if (result && typeof result === 'object'){
-    return [!!result.ok, result.message || (result.ok ? `Switched to ${w}x${h}.` : 'ERROR! Could not apply that resolution.')];
+    return [!!result.ok, result.message || (result.ok ? t('resolution_success',{w,h}) : t('resolution_error'))];
   }
-  return [!!result, result ? `Switched to ${w}x${h}.` : 'ERROR! Could not apply that resolution.'];
+  return [!!result, result ? t('resolution_success',{w,h}) : t('resolution_error')];
 }
 
 function buildResGrid(id, list, onPick){
@@ -612,7 +653,7 @@ async function applyAndReveal({ getResult, btn, statusBox, statusText, w, h, onS
 
   if (!ok){
     flashMsg(statusBox, statusText, msg, false);
-    showToast('Resolution switch failed');
+    showToast(window.SnapResI18N.t('toast_switch_failed'));
     return false;
   }
 
@@ -621,7 +662,7 @@ async function applyAndReveal({ getResult, btn, statusBox, statusText, w, h, onS
   }
   if (onSuccess) onSuccess();
   flashMsg(statusBox, statusText, msg, true);
-  showToast(`Switched to ${w}x${h}`);
+  showToast(window.SnapResI18N.t('toast_switched',{w,h}));
   return true;
 }
 
@@ -698,7 +739,7 @@ customInput.addEventListener('keydown', e=>{ if (e.key === 'Enter') applyCustom(
 
 async function applyCustom(){
   const parsed = parseCustom(customInput.value);
-  if (!parsed){ flashMsg('customStatus','customStatusText', 'Enter a full resolution like 1280x1080.', false); return; }
+  if (!parsed){ flashMsg('customStatus','customStatusText', window.SnapResI18N.t('custom_error_full_res'), false); return; }
   const [w,h] = parsed;
   await applyAndReveal({
     getResult: ()=> simulateSetResolution(w,h),
@@ -709,12 +750,13 @@ async function applyCustom(){
 applyBtn.addEventListener('click', applyCustom);
 
 function saveProfile(){
+  const t = window.SnapResI18N.t;
   const parsed = parseCustom(customInput.value);
-  if (!parsed){ showCustomError('Type a full resolution, like 1920x1080.'); return; }
+  if (!parsed){ showCustomError(t('save_profile_error_full_res')); return; }
   const [w,h] = parsed;
   const sw = window.screen.width, sh = window.screen.height;
-  if (w > sw*2 || h > sh*2){ showCustomError(`That's larger than your monitor's native resolution (${sw}x${sh}).`); return; }
-  if (profiles.some(p=>p.width===w && p.height===h)){ showCustomError('That resolution is already saved as a profile.'); return; }
+  if (w > sw*2 || h > sh*2){ showCustomError(t('save_profile_error_too_large',{w:sw,h:sh})); return; }
+  if (profiles.some(p=>p.width===w && p.height===h)){ showCustomError(t('save_profile_error_duplicate')); return; }
   saveProfileBtn.classList.remove('snap'); void saveProfileBtn.offsetWidth; saveProfileBtn.classList.add('snap');
   profiles.push({label:w+'x'+h, width:w, height:h});
   hideCustomError();
@@ -758,16 +800,17 @@ function renderProfiles(){
 }
 
 function renderHeadRight(){
+  const t = window.SnapResI18N.t;
   if (selectMode){
     profilesHeadRight.innerHTML =
-      `<span class="text-link" style="cursor:default;color:var(--text-3)">${selectedKeys.size} selected</span>` +
-      `<span class="text-link" id="cancelSelect">Cancel</span>` +
-      `<div class="done-btn" id="doneSelect">✓ Done</div>`;
+      `<span class="text-link" style="cursor:default;color:var(--text-3)">${t('selected_count',{n:selectedKeys.size})}</span>` +
+      `<span class="text-link" id="cancelSelect">${t('cancel')}</span>` +
+      `<div class="done-btn" id="doneSelect">${t('done')}</div>`;
     document.getElementById('cancelSelect').addEventListener('click', exitSelectMode);
     document.getElementById('doneSelect').addEventListener('click', confirmDeleteSelected);
   } else {
     profilesHeadRight.innerHTML =
-      `<div class="clear-trigger" id="clearTrigger"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg><span>Clear</span></div>`;
+      `<div class="clear-trigger" id="clearTrigger"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg><span>${t('clear')}</span></div>`;
     document.getElementById('clearTrigger').addEventListener('click', toggleClearPopup);
   }
 }
@@ -831,82 +874,84 @@ function crossfadeBadge(pathD){
 }
 
 function renderDriverState(status){
+  const t = window.SnapResI18N.t;
   driverCard.dataset.status = status;
   if (status === 'checking'){
     driverAction.setAttribute('disabled','');
-    crossfadeText(driverTitle, 'Checking monitor driver');
-    crossfadeText(driverSub, 'Just reading the current setting, this part needs no permission.');
-    crossfadeText(driverAction, '...');
+    crossfadeText(driverTitle, t('driver_checking_title'));
+    crossfadeText(driverSub, t('driver_checking_sub'));
+    crossfadeText(driverAction, t('driver_checking_action'));
     crossfadeBadge(null);
     return;
   }
   if (status === 'disabled'){
     driverAction.removeAttribute('disabled');
-    crossfadeText(driverTitle, 'Monitor driver is off');
-    crossfadeText(driverSub, 'Good, your stretched resolutions will actually look stretched now.');
-    crossfadeText(driverAction, 'Turn back on');
+    crossfadeText(driverTitle, t('driver_disabled_title'));
+    crossfadeText(driverSub, t('driver_disabled_sub'));
+    crossfadeText(driverAction, t('driver_disabled_action'));
     crossfadeBadge(CHECK_PATH);
     return;
   }
   if (status === 'not_found'){
     driverAction.removeAttribute('disabled');
-    crossfadeText(driverTitle, 'No monitor driver found');
-    crossfadeText(driverSub, "Your setup probably doesn't need this step, it's safe to skip.");
-    crossfadeText(driverAction, 'Check again');
+    crossfadeText(driverTitle, t('driver_not_found_title'));
+    crossfadeText(driverSub, t('driver_not_found_sub'));
+    crossfadeText(driverAction, t('driver_not_found_action'));
     crossfadeBadge(CROSS_PATH);
     return;
   }
   driverAction.removeAttribute('disabled');
-  crossfadeText(driverTitle, 'Monitor driver is on');
-  crossfadeText(driverSub, 'Turn it off so your stretched resolution actually shows up stretched, instead of being scaled back to normal.');
-  crossfadeText(driverAction, 'Turn off');
+  crossfadeText(driverTitle, t('driver_enabled_title'));
+  crossfadeText(driverSub, t('driver_enabled_sub'));
+  crossfadeText(driverAction, t('driver_enabled_action'));
   crossfadeBadge(CROSS_PATH);
 }
 async function refreshDriverStatus(){ renderDriverState('checking'); renderDriverState(await Bridge.checkDriverStatus()); }
 driverAction.addEventListener('click', async ()=>{
+  const t = window.SnapResI18N.t;
   const current = driverCard.dataset.status;
   driverAction.classList.remove('press'); void driverAction.offsetWidth; driverAction.classList.add('press');
   driverAction.setAttribute('disabled','');
   if (current === 'enabled'){
-    crossfadeText(driverAction, 'Requesting admin...');
+    crossfadeText(driverAction, t('driver_requesting_admin'));
     const result = await Bridge.disableDriver();
     if (result === 'enabled' || result === 'disabled'){
       renderDriverState(result);
-      showToast('Monitor driver turned off');
+      showToast(t('toast_driver_off'));
     } else {
-      showToast(result === 'denied' ? 'Admin prompt was cancelled' : 'Could not turn off the driver');
+      showToast(result === 'denied' ? t('toast_admin_cancelled') : t('toast_could_not_turn_off'));
       renderDriverState(current);
     }
   } else if (current === 'disabled'){
-    crossfadeText(driverAction, 'Requesting admin...');
+    crossfadeText(driverAction, t('driver_requesting_admin'));
     const result = await Bridge.enableDriver();
     if (result === 'enabled' || result === 'disabled'){
       renderDriverState(result);
-      showToast('Monitor driver turned back on');
+      showToast(t('toast_driver_on'));
     } else {
-      showToast(result === 'denied' ? 'Admin prompt was cancelled' : 'Could not turn the driver back on');
+      showToast(result === 'denied' ? t('toast_admin_cancelled') : t('toast_could_not_turn_on'));
       renderDriverState(current);
     }
   } else { refreshDriverStatus(); }
 });
 refreshDriverStatus();
 
-const SETUP_NOTES = [
-  ["01","Add every resolution as a custom resolution","Windows can only switch to a resolution your GPU driver already knows about. Open NVIDIA Control Panel, AMD Software, or Intel Graphics Software and add each stretched resolution manually. Once it's registered there, SnapRes can switch to it instantly."],
-  ["02","Set your GPU scaling to Full Screen","In that same control panel, find the scaling setting and set it to Full Screen, not Aspect Ratio or Centered, so the stretched resolution fills the whole monitor."],
-  ["03","Turn off the monitor driver","Use the driver card above the resolution buttons on the main screen. Click Turn off, approve the single Windows permission prompt, and you're done."],
-  ["04","Set your game to windowed fullscreen and Fill","In-game video settings, set Display Mode to Windowed Fullscreen and Aspect Ratio to Fill."],
-  ["05","Only switch once you're in a match","Stretched resolutions only apply cleanly once you're fully loaded in. You don't need to keep SnapRes open after that."],
-];
-document.getElementById('setupNotes').innerHTML = SETUP_NOTES.map(([n,t,d])=>
-  `<div class="note-card"><div class="num">${n}</div><h4>${t}</h4><p>${d}</p></div>`
-).join('');
+function renderSetupNotes(){
+  const t = window.SnapResI18N.t;
+  const nums = ["01","02","03","04","05"];
+  document.getElementById('setupNotes').innerHTML = nums.map(n=>
+    `<div class="note-card"><div class="num">${n}</div><h4>${t('setup_'+n+'_title')}</h4><p>${t('setup_'+n+'_body')}</p></div>`
+  ).join('');
+}
+renderSetupNotes();
 
-document.getElementById('aboutBody').innerHTML = `
-  <div class="about-block"><h4>What it does</h4><p>SnapRes switches your display resolution instantly so you can play at a stretched res without digging through Windows display settings mid-match.</p></div>
-  <div class="about-block"><h4>Saved profiles</h4><p>Any custom resolution you apply can be saved as a profile, so it's one tap next time instead of typing it out again.</p></div>
-  <div class="about-block"><h4>Keyboard shortcut</h4><p>Press 1–7 anywhere on the main screen to instantly apply that stretch resolution, in order, top to bottom.</p></div>
-`;
+function renderAboutBody(){
+  const t = window.SnapResI18N.t;
+  document.getElementById('aboutBody').innerHTML = ['01','02','03'].map(n=>
+    `<div class="about-block"><h4>${t('about_'+n+'_title')}</h4><p>${t('about_'+n+'_body')}</p></div>`
+  ).join('');
+}
+renderAboutBody();
 
 function openModal(name){ document.getElementById('overlay-'+name).classList.add('open'); }
 function closeModal(name){ document.getElementById('overlay-'+name).classList.remove('open'); }
@@ -930,8 +975,54 @@ document.getElementById('ytBtn2').addEventListener('click', ()=> openLink(YOUTUB
 document.getElementById('creditLink').addEventListener('click', ()=> openLink(YOUTUBE_URL));
 document.getElementById('emailChip').addEventListener('click', ()=>{
   navigator.clipboard?.writeText(PAYPAL_EMAIL);
-  showToast('Email copied');
+  showToast(window.SnapResI18N.t('email_copied'));
 });
+
+// ---- language switcher ----
+function applyLang(){
+  const { t, currentLang } = window.SnapResI18N;
+  const lang = currentLang();
+  document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    el.textContent = t(el.getAttribute('data-i18n'));
+  });
+  renderSetupNotes();
+  renderAboutBody();
+  renderHeadRight();
+  if (driverCard?.dataset.status) renderDriverState(driverCard.dataset.status);
+  document.querySelectorAll('.lang-opt').forEach(opt=>{
+    opt.classList.toggle('is-active', opt.dataset.code === lang);
+  });
+}
+
+function buildLangMenu(){
+  const menu = document.getElementById('langMenu');
+  const current = window.SnapResI18N.currentLang();
+  menu.innerHTML = window.SnapResI18N.LANGS.map(l=>
+    `<button class="lang-opt${l.code===current?' is-active':''}" data-code="${l.code}">${l.label}</button>`
+  ).join('');
+  menu.querySelectorAll('.lang-opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      localStorage.setItem('snapres-lang', opt.dataset.code);
+      applyLang();
+      document.getElementById('langSelect').classList.remove('open');
+    });
+  });
+}
+
+const langSelect = document.getElementById('langSelect');
+document.getElementById('langToggle').addEventListener('click', (e)=>{
+  e.stopPropagation();
+  langSelect.classList.toggle('open');
+});
+document.addEventListener('click', (e)=>{
+  if (langSelect.classList.contains('open') && !langSelect.contains(e.target)) langSelect.classList.remove('open');
+});
+
+buildLangMenu();
+applyLang();
+
 </script>
 </body>
 </html>
