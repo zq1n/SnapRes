@@ -60,14 +60,24 @@ en: {
   toast_could_not_turn_off: "Could not turn off the driver",
   toast_could_not_turn_on: "Could not turn the driver back on",
 
-  setup_01_title: "Add every resolution as a custom resolution",
-  setup_01_body: "Windows can only switch to a resolution your GPU driver already knows about. Open NVIDIA Control Panel, AMD Software, or Intel Graphics Software and add each stretched resolution manually. Once it's registered there, SnapRes can switch to it instantly.",
-  setup_02_title: "Set your GPU scaling to Full Screen",
-  setup_02_body: "In that same control panel, find the scaling setting and set it to Full Screen, not Aspect Ratio or Centered, so the stretched resolution fills the whole monitor.",
+  setup_group_windows: "Windows Settings",
+  setup_group_ingame: "In-Game Settings",
+  setup_action_go: "Go",
+  setup_action_fix: "Fix",
+  scaling_fix_busy_title: "Fixing scaling",
+  scaling_fix_busy_sub: "Updating your display settings, wait a moment.",
+  scaling_fix_success_title: "Scaling mode changed successfully",
+  scaling_fix_success_body: "Full-screen GPU scaling is now set for every resolution.",
+  scaling_fix_error_title: "Couldn't fix scaling",
+  scaling_fix_error_body: "Something went wrong. Nothing was changed.",
+  setup_01_title: "Add every resolution to Windows",
+  setup_01_body: "Windows can only switch to resolutions it already knows. Anything marked “Not available” can be added with one click: hover it, click “Add to Windows”, and approve the permission prompt. It works with NVIDIA, AMD and Intel, and won't add anything your monitor can't display. Right-click a resolution marked “Available” to remove it. Click “Go” to continue.",
+  setup_02_title: "Set scaling to Full Screen on the GPU",
+  setup_02_body: "Click “Fix” to switch your scaling mode to full screen automatically. Your graphics driver will restart, so your screen may go black and then turn back on. That’s normal.\nNVIDIA|After clicking “Fix”, open the NVIDIA Control Panel and check that the setting changed. Make sure “Override the scaling mode set by games and programs” is checked. If it isn’t, check it manually.|Then, once: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Clicking “Fix” is enough, it works either way.|Then, once: “Display settings”, “GPU Scaling” → On.\nIntel|Clicking “Fix” is enough, it works either way.|Then, once: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Turn off the monitor driver",
-  setup_03_body: "Use the driver card above the resolution buttons on the main screen. Click Turn off, approve the single Windows permission prompt, and you're done.",
+  setup_03_body: "Use the driver card above the resolution buttons on the main screen. Click “Turn off”, approve the single Windows permission prompt, and you're done. Turning it back on returns you to your monitor's native resolution automatically. Click “Go” to continue.",
   setup_04_title: "Set your game to windowed fullscreen and Fill",
-  setup_04_body: "In-game video settings, set Display Mode to Windowed Fullscreen and Aspect Ratio to Fill.",
+  setup_04_body: "In-game video settings, set “Display Mode” to “Windowed Fullscreen” and “Aspect Ratio” to “Fill”.",
   setup_05_title: "Only switch once you're in a match",
   setup_05_body: "Stretched resolutions only apply cleanly once you're fully loaded in. You don't need to keep SnapRes open after that.",
 
@@ -87,6 +97,35 @@ en: {
   save_profile_error_too_large: "That's larger than your monitor's native resolution ({w}x{h}).",
   save_profile_error_duplicate: "That resolution is already saved as a profile.",
   bridge_error_toast: "Something went wrong, check the console (Ctrl+Shift+I)",
+
+  res_available: "Available",
+  res_unavailable: "Not available",
+  res_checking: "Checking status",
+  res_add_to_windows: "Add to Windows",
+  res_info_label: "More info",
+  res_info_title: "Adding a resolution",
+  res_info_body: "Windows is about to add this resolution. Your screen may go black for a moment and then turn back on. This is safe, so don't worry. It's just how the resolution gets added to Windows.",
+  add_busy_title: "Adding resolution",
+  add_busy_sub: "Wait a moment...",
+  add_checking_sub: "Checking status...",
+  add_success_title: "Resolution added successfully",
+  add_success_body: "{w}x{h} is now available in Windows.",
+  add_error_title: "Couldn't add resolution",
+  add_error_out_of_range: "Your monitor can't display {w}x{h} (out of range), so nothing was added.",
+  add_error_no_edid: "SnapRes couldn't read your monitor's details, so nothing was added.",
+  add_error_no_space: "Your monitor has no room left for another resolution, so nothing was added.",
+  add_error_not_applied: "Your graphics driver didn't accept {w}x{h}. Everything was put back the way it was.",
+  add_error_generic: "Something went wrong. Nothing was changed.",
+  res_remove_from_windows: "Remove from Windows",
+  remove_busy_title: "Removing resolution",
+  remove_success_title: "Resolution removed successfully",
+  remove_success_body: "{w}x{h} was removed from Windows.",
+  remove_error_title: "Couldn't remove resolution",
+  remove_error_not_added: "SnapRes didn't add {w}x{h}, so it can't be removed here.",
+  remove_error_not_applied: "Your graphics driver still lists {w}x{h}. Everything was put back the way it was.",
+  btn_ok: "OK",
+  shortcut_unavailable: "{w}x{h} isn't in Windows yet. Click it to add it.",
+  custom_not_available: "{w}x{h} isn't in Windows yet. Save it as a profile, then hover it and click Add to Windows.",
 },
 
 fr: {
@@ -136,10 +175,10 @@ fr: {
   toast_could_not_turn_off: "Impossible de désactiver le pilote",
   toast_could_not_turn_on: "Impossible de réactiver le pilote",
 
-  setup_01_title: "Ajoutez chaque résolution comme résolution personnalisée",
-  setup_01_body: "Windows ne peut basculer que vers une résolution déjà connue de votre pilote GPU. Ouvrez le panneau de configuration NVIDIA, AMD Software ou Intel Graphics Software et ajoutez manuellement chaque résolution étirée. Une fois enregistrée, SnapRes peut y basculer instantanément.",
+  setup_01_title: "Ajoutez chaque résolution à Windows",
+  setup_01_body: "Windows ne peut passer qu'aux résolutions qu'il connaît déjà. Toute résolution marquée « Non disponible » peut être ajoutée en un clic : survolez-la, cliquez sur « Ajouter à Windows » et validez la demande d'autorisation. Cela fonctionne avec NVIDIA, AMD et Intel, et rien n'est ajouté que votre moniteur ne peut pas afficher.",
   setup_02_title: "Réglez la mise à l'échelle GPU sur Plein écran",
-  setup_02_body: "Dans ce même panneau, trouvez le réglage de mise à l'échelle et choisissez Plein écran, pas Format d'image ou Centré, pour que la résolution étirée remplisse tout le moniteur.",
+  setup_02_body: "Cliquez sur « Fix » pour passer automatiquement la mise à l'échelle en plein écran. Votre pilote graphique va redémarrer, votre écran peut donc devenir noir puis se rallumer. C'est normal.\nNVIDIA|Après avoir cliqué sur « Fix », ouvrez le Panneau de configuration NVIDIA et vérifiez que le réglage a changé. Assurez-vous que « Remplacer le mode de mise à l'échelle défini par les jeux et programmes » est coché. Sinon, cochez-le manuellement.|Ensuite, une seule fois : “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Un clic sur « Fix » suffit, cela fonctionne dans tous les cas.|Ensuite, une seule fois : “Display settings”, “GPU Scaling” → On.\nIntel|Un clic sur « Fix » suffit, cela fonctionne dans tous les cas.|Ensuite, une seule fois : “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Désactivez le pilote moniteur",
   setup_03_body: "Utilisez la carte pilote au-dessus des boutons de résolution sur l'écran principal. Cliquez sur Désactiver, approuvez l'unique invite de permission Windows, et c'est terminé.",
   setup_04_title: "Réglez votre jeu en plein écran fenêtré avec Remplir",
@@ -163,6 +202,28 @@ fr: {
   save_profile_error_too_large: "C'est plus grand que la résolution native de votre moniteur ({w}x{h}).",
   save_profile_error_duplicate: "Cette résolution est déjà enregistrée comme profil.",
   bridge_error_toast: "Un problème est survenu, vérifiez la console (Ctrl+Shift+I)",
+
+  res_available: "Disponible",
+  res_unavailable: "Non disponible",
+  res_checking: "Vérification en cours",
+  res_add_to_windows: "Ajouter à Windows",
+  res_info_label: "Plus d'infos",
+  res_info_title: "Ajout d'une résolution",
+  res_info_body: "Windows est sur le point d'ajouter cette résolution. Votre écran peut devenir noir un instant puis se rallumer. C'est sans danger, ne vous inquiétez pas. C'est simplement ainsi que la résolution est ajoutée à Windows.",
+  add_busy_title: "Ajout de la résolution",
+  add_busy_sub: "Patientez un instant...",
+  add_checking_sub: "Vérification en cours...",
+  add_success_title: "Résolution ajoutée avec succès",
+  add_success_body: "{w}x{h} est maintenant disponible dans Windows.",
+  add_error_title: "Impossible d'ajouter la résolution",
+  add_error_out_of_range: "Votre moniteur ne peut pas afficher {w}x{h} (hors limites), rien n'a donc été ajouté.",
+  add_error_no_edid: "SnapRes n'a pas pu lire les informations de votre moniteur, rien n'a donc été ajouté.",
+  add_error_no_space: "Votre moniteur n'a plus de place pour une autre résolution, rien n'a donc été ajouté.",
+  add_error_not_applied: "Votre pilote graphique n'a pas accepté {w}x{h}. Tout a été remis comme avant.",
+  add_error_generic: "Une erreur s'est produite. Rien n'a été modifié.",
+  btn_ok: "OK",
+  shortcut_unavailable: "{w}x{h} n'est pas encore dans Windows. Cliquez dessus pour l'ajouter.",
+  custom_not_available: "{w}x{h} n'est pas encore dans Windows. Enregistrez-la comme profil, puis survolez-la et cliquez sur Ajouter à Windows.",
 },
 
 es: {
@@ -212,10 +273,10 @@ es: {
   toast_could_not_turn_off: "No se pudo desactivar el controlador",
   toast_could_not_turn_on: "No se pudo reactivar el controlador",
 
-  setup_01_title: "Añade cada resolución como resolución personalizada",
-  setup_01_body: "Windows solo puede cambiar a una resolución que tu controlador de GPU ya conozca. Abre el Panel de control de NVIDIA, AMD Software o Intel Graphics Software y añade manualmente cada resolución estirada. Una vez registrada, SnapRes puede cambiar a ella al instante.",
+  setup_01_title: "Añade cada resolución a Windows",
+  setup_01_body: "Windows solo puede cambiar a resoluciones que ya conoce. Cualquier resolución marcada como “No disponible” se puede añadir con un clic: pasa el cursor por encima, haz clic en “Añadir a Windows” y aprueba la solicitud de permiso. Funciona con NVIDIA, AMD e Intel, y no añade nada que tu monitor no pueda mostrar.",
   setup_02_title: "Pon el escalado de tu GPU en Pantalla completa",
-  setup_02_body: "En ese mismo panel, busca el ajuste de escalado y ponlo en Pantalla completa, no en Relación de aspecto o Centrado, para que la resolución estirada llene todo el monitor.",
+  setup_02_body: "Haz clic en «Fix» para cambiar automáticamente el escalado a pantalla completa. Tu controlador gráfico se reiniciará, así que la pantalla puede ponerse en negro y volver a encenderse. Es normal.\nNVIDIA|Tras hacer clic en «Fix», abre el Panel de control de NVIDIA y comprueba que el ajuste cambió. Asegúrate de que «Reemplazar el modo de escalado establecido por juegos y programas» está marcado. Si no lo está, márcalo manualmente.|Después, una sola vez: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Basta con hacer clic en «Fix», funciona en cualquier caso.|Después, una sola vez: “Display settings”, “GPU Scaling” → On.\nIntel|Basta con hacer clic en «Fix», funciona en cualquier caso.|Después, una sola vez: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Desactiva el controlador del monitor",
   setup_03_body: "Usa la tarjeta del controlador encima de los botones de resolución en la pantalla principal. Haz clic en Desactivar, aprueba el único aviso de permisos de Windows, y listo.",
   setup_04_title: "Pon tu juego en pantalla completa sin bordes y Rellenar",
@@ -239,6 +300,28 @@ es: {
   save_profile_error_too_large: "Eso es mayor que la resolución nativa de tu monitor ({w}x{h}).",
   save_profile_error_duplicate: "Esa resolución ya está guardada como perfil.",
   bridge_error_toast: "Algo salió mal, revisa la consola (Ctrl+Shift+I)",
+
+  res_available: "Disponible",
+  res_unavailable: "No disponible",
+  res_checking: "Comprobando estado",
+  res_add_to_windows: "Añadir a Windows",
+  res_info_label: "Más información",
+  res_info_title: "Añadir una resolución",
+  res_info_body: "Windows está a punto de añadir esta resolución. Tu pantalla puede ponerse en negro un momento y luego volver a encenderse. Es seguro, no te preocupes. Así es como se añade la resolución a Windows.",
+  add_busy_title: "Añadiendo resolución",
+  add_busy_sub: "Espera un momento...",
+  add_checking_sub: "Comprobando estado...",
+  add_success_title: "Resolución añadida correctamente",
+  add_success_body: "{w}x{h} ya está disponible en Windows.",
+  add_error_title: "No se pudo añadir la resolución",
+  add_error_out_of_range: "Tu monitor no puede mostrar {w}x{h} (fuera de rango), así que no se añadió nada.",
+  add_error_no_edid: "SnapRes no pudo leer los datos de tu monitor, así que no se añadió nada.",
+  add_error_no_space: "Tu monitor no tiene espacio para otra resolución, así que no se añadió nada.",
+  add_error_not_applied: "El controlador gráfico no aceptó {w}x{h}. Todo se restauró como estaba.",
+  add_error_generic: "Algo salió mal. No se cambió nada.",
+  btn_ok: "Aceptar",
+  shortcut_unavailable: "{w}x{h} todavía no está en Windows. Haz clic para añadirla.",
+  custom_not_available: "{w}x{h} todavía no está en Windows. Guárdala como perfil, pasa el cursor por encima y haz clic en Añadir a Windows.",
 },
 
 de: {
@@ -288,10 +371,10 @@ de: {
   toast_could_not_turn_off: "Treiber konnte nicht ausgeschaltet werden",
   toast_could_not_turn_on: "Treiber konnte nicht wieder eingeschaltet werden",
 
-  setup_01_title: "Jede Auflösung als eigene Auflösung hinzufügen",
-  setup_01_body: "Windows kann nur zu einer Auflösung wechseln, die dein GPU-Treiber bereits kennt. Öffne die NVIDIA-Systemsteuerung, AMD Software oder Intel Graphics Software und füge jede gestreckte Auflösung manuell hinzu. Sobald sie dort registriert ist, kann SnapRes sofort dorthin wechseln.",
+  setup_01_title: "Füge jede Auflösung zu Windows hinzu",
+  setup_01_body: "Windows kann nur auf Auflösungen wechseln, die es bereits kennt. Alles, was als „Nicht verfügbar“ markiert ist, lässt sich mit einem Klick hinzufügen: Maus darüber bewegen, auf „Zu Windows hinzufügen“ klicken und die Berechtigungsabfrage bestätigen. Das funktioniert mit NVIDIA, AMD und Intel und fügt nichts hinzu, was dein Monitor nicht darstellen kann.",
   setup_02_title: "GPU-Skalierung auf Vollbild stellen",
-  setup_02_body: "Suche in derselben Systemsteuerung die Skalierungseinstellung und stelle sie auf Vollbild, nicht auf Seitenverhältnis oder Zentriert, damit die gestreckte Auflösung den ganzen Monitor ausfüllt.",
+  setup_02_body: "Klicke auf „Fix“, um die Skalierung automatisch auf Vollbild zu stellen. Dein Grafiktreiber wird neu gestartet, dein Bildschirm kann daher kurz schwarz werden und sich dann wieder einschalten. Das ist normal.\nNVIDIA|Öffne nach dem Klick auf „Fix“ die NVIDIA-Systemsteuerung und prüfe, ob die Einstellung geändert wurde. Stelle sicher, dass „Skalierungsmodus von Spielen und Programmen überschreiben“ aktiviert ist. Falls nicht, aktiviere es manuell.|Danach, einmalig: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Ein Klick auf „Fix“ genügt, es funktioniert in jedem Fall.|Danach, einmalig: “Display settings”, “GPU Scaling” → On.\nIntel|Ein Klick auf „Fix“ genügt, es funktioniert in jedem Fall.|Danach, einmalig: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Monitortreiber ausschalten",
   setup_03_body: "Nutze die Treiberkarte über den Auflösungsschaltflächen auf dem Hauptbildschirm. Klicke auf Ausschalten, bestätige die eine Windows-Berechtigungsanfrage, fertig.",
   setup_04_title: "Spiel auf Fenster-Vollbild und Füllen stellen",
@@ -315,6 +398,28 @@ de: {
   save_profile_error_too_large: "Das ist größer als die native Auflösung deines Monitors ({w}x{h}).",
   save_profile_error_duplicate: "Diese Auflösung ist bereits als Profil gespeichert.",
   bridge_error_toast: "Etwas ist schiefgelaufen, sieh in der Konsole nach (Strg+Umschalt+I)",
+
+  res_available: "Verfügbar",
+  res_unavailable: "Nicht verfügbar",
+  res_checking: "Status wird geprüft",
+  res_add_to_windows: "Zu Windows hinzufügen",
+  res_info_label: "Mehr Infos",
+  res_info_title: "Auflösung wird hinzugefügt",
+  res_info_body: "Windows fügt gleich diese Auflösung hinzu. Dein Bildschirm kann kurz schwarz werden und sich dann wieder einschalten. Das ist sicher, keine Sorge. So wird die Auflösung zu Windows hinzugefügt.",
+  add_busy_title: "Auflösung wird hinzugefügt",
+  add_busy_sub: "Einen Moment bitte...",
+  add_checking_sub: "Status wird geprüft...",
+  add_success_title: "Auflösung erfolgreich hinzugefügt",
+  add_success_body: "{w}x{h} ist jetzt in Windows verfügbar.",
+  add_error_title: "Auflösung konnte nicht hinzugefügt werden",
+  add_error_out_of_range: "Dein Monitor kann {w}x{h} nicht darstellen (außerhalb des Bereichs), daher wurde nichts hinzugefügt.",
+  add_error_no_edid: "SnapRes konnte die Daten deines Monitors nicht lesen, daher wurde nichts hinzugefügt.",
+  add_error_no_space: "Dein Monitor hat keinen Platz mehr für eine weitere Auflösung, daher wurde nichts hinzugefügt.",
+  add_error_not_applied: "Dein Grafiktreiber hat {w}x{h} nicht übernommen. Alles wurde wieder zurückgesetzt.",
+  add_error_generic: "Etwas ist schiefgelaufen. Es wurde nichts geändert.",
+  btn_ok: "OK",
+  shortcut_unavailable: "{w}x{h} ist noch nicht in Windows. Klicke darauf, um es hinzuzufügen.",
+  custom_not_available: "{w}x{h} ist noch nicht in Windows. Speichere sie als Profil, fahre mit der Maus darüber und klicke auf Zu Windows hinzufügen.",
 },
 
 it: {
@@ -364,10 +469,10 @@ it: {
   toast_could_not_turn_off: "Impossibile disattivare il driver",
   toast_could_not_turn_on: "Impossibile riattivare il driver",
 
-  setup_01_title: "Aggiungi ogni risoluzione come risoluzione personalizzata",
-  setup_01_body: "Windows può passare solo a una risoluzione già conosciuta dal driver della tua GPU. Apri il Pannello di controllo NVIDIA, AMD Software o Intel Graphics Software e aggiungi manualmente ogni risoluzione stirata. Una volta registrata lì, SnapRes può passarci all'istante.",
+  setup_01_title: "Aggiungi ogni risoluzione a Windows",
+  setup_01_body: "Windows può passare solo alle risoluzioni che già conosce. Tutto ciò che è segnato come “Non disponibile” si può aggiungere con un clic: passa il mouse sopra, clicca su “Aggiungi a Windows” e approva la richiesta di autorizzazione. Funziona con NVIDIA, AMD e Intel e non aggiunge nulla che il tuo monitor non possa mostrare.",
   setup_02_title: "Imposta lo scaling della GPU su Schermo intero",
-  setup_02_body: "Nello stesso pannello, trova l'impostazione di scaling e mettila su Schermo intero, non Proporzioni o Centrato, così la risoluzione stirata riempie tutto il monitor.",
+  setup_02_body: "Clicca su «Fix» per impostare automaticamente lo scaling a schermo intero. Il driver grafico verrà riavviato, quindi lo schermo potrebbe diventare nero e poi riaccendersi. È normale.\nNVIDIA|Dopo aver cliccato su «Fix», apri il Pannello di controllo NVIDIA e verifica che l'impostazione sia cambiata. Assicurati che «Sostituisci la modalità di scaling impostata da giochi e programmi» sia selezionato. In caso contrario, selezionalo manualmente.|Poi, una sola volta: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Basta cliccare su «Fix», funziona comunque.|Poi, una sola volta: “Display settings”, “GPU Scaling” → On.\nIntel|Basta cliccare su «Fix», funziona comunque.|Poi, una sola volta: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Disattiva il driver del monitor",
   setup_03_body: "Usa la scheda driver sopra i pulsanti di risoluzione nella schermata principale. Clicca su Disattiva, approva l'unica richiesta di permesso di Windows, ed è fatta.",
   setup_04_title: "Imposta il gioco su finestra senza bordi e Riempi",
@@ -391,6 +496,28 @@ it: {
   save_profile_error_too_large: "È più grande della risoluzione nativa del tuo monitor ({w}x{h}).",
   save_profile_error_duplicate: "Quella risoluzione è già salvata come profilo.",
   bridge_error_toast: "Qualcosa è andato storto, controlla la console (Ctrl+Shift+I)",
+
+  res_available: "Disponibile",
+  res_unavailable: "Non disponibile",
+  res_checking: "Verifica dello stato",
+  res_add_to_windows: "Aggiungi a Windows",
+  res_info_label: "Maggiori info",
+  res_info_title: "Aggiunta di una risoluzione",
+  res_info_body: "Windows sta per aggiungere questa risoluzione. Lo schermo potrebbe diventare nero per un attimo e poi riaccendersi. È sicuro, non preoccuparti. È solo il modo in cui la risoluzione viene aggiunta a Windows.",
+  add_busy_title: "Aggiunta della risoluzione",
+  add_busy_sub: "Attendi un momento...",
+  add_checking_sub: "Verifica dello stato...",
+  add_success_title: "Risoluzione aggiunta con successo",
+  add_success_body: "{w}x{h} è ora disponibile in Windows.",
+  add_error_title: "Impossibile aggiungere la risoluzione",
+  add_error_out_of_range: "Il tuo monitor non può mostrare {w}x{h} (fuori intervallo), quindi non è stato aggiunto nulla.",
+  add_error_no_edid: "SnapRes non è riuscito a leggere i dati del tuo monitor, quindi non è stato aggiunto nulla.",
+  add_error_no_space: "Il tuo monitor non ha più spazio per un'altra risoluzione, quindi non è stato aggiunto nulla.",
+  add_error_not_applied: "Il driver grafico non ha accettato {w}x{h}. Tutto è stato ripristinato com'era.",
+  add_error_generic: "Qualcosa è andato storto. Non è stato modificato nulla.",
+  btn_ok: "OK",
+  shortcut_unavailable: "{w}x{h} non è ancora in Windows. Clicca per aggiungerla.",
+  custom_not_available: "{w}x{h} non è ancora in Windows. Salvala come profilo, passa il mouse sopra e clicca su Aggiungi a Windows.",
 },
 
 pt: {
@@ -440,10 +567,10 @@ pt: {
   toast_could_not_turn_off: "Não foi possível desativar o driver",
   toast_could_not_turn_on: "Não foi possível reativar o driver",
 
-  setup_01_title: "Adicione cada resolução como resolução personalizada",
-  setup_01_body: "O Windows só consegue trocar para uma resolução que o driver da sua GPU já conheça. Abra o Painel de Controle NVIDIA, AMD Software ou Intel Graphics Software e adicione manualmente cada resolução esticada. Uma vez registrada ali, o SnapRes pode trocar para ela instantaneamente.",
+  setup_01_title: "Adicione cada resolução ao Windows",
+  setup_01_body: "O Windows só consegue mudar para resoluções que já conhece. Tudo o que estiver marcado como “Indisponível” pode ser adicionado com um clique: passe o rato por cima, clique em “Adicionar ao Windows” e aprove o pedido de permissão. Funciona com NVIDIA, AMD e Intel e não adiciona nada que o seu monitor não consiga exibir.",
   setup_02_title: "Ajuste o escalonamento da GPU para Tela Cheia",
-  setup_02_body: "Nesse mesmo painel, encontre a configuração de escalonamento e ajuste para Tela Cheia, não Proporção ou Centralizado, para que a resolução esticada preencha todo o monitor.",
+  setup_02_body: "Clique em «Fix» para definir automaticamente o escalonamento para ecrã inteiro. O controlador gráfico vai reiniciar, por isso o ecrã pode ficar preto e voltar a ligar. É normal.\nNVIDIA|Depois de clicar em «Fix», abra o Painel de controlo NVIDIA e confirme que a definição mudou. Certifique-se de que «Substituir o modo de escalonamento definido por jogos e programas» está marcado. Se não estiver, marque manualmente.|Depois, uma única vez: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Basta clicar em «Fix», funciona de qualquer forma.|Depois, uma única vez: “Display settings”, “GPU Scaling” → On.\nIntel|Basta clicar em «Fix», funciona de qualquer forma.|Depois, uma única vez: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Desative o driver do monitor",
   setup_03_body: "Use o cartão do driver acima dos botões de resolução na tela principal. Clique em Desativar, aprove o único pedido de permissão do Windows, e pronto.",
   setup_04_title: "Configure o jogo para tela cheia sem bordas e Preencher",
@@ -467,6 +594,28 @@ pt: {
   save_profile_error_too_large: "Isso é maior que a resolução nativa do seu monitor ({w}x{h}).",
   save_profile_error_duplicate: "Essa resolução já está salva como perfil.",
   bridge_error_toast: "Algo deu errado, veja o console (Ctrl+Shift+I)",
+
+  res_available: "Disponível",
+  res_unavailable: "Indisponível",
+  res_checking: "A verificar estado",
+  res_add_to_windows: "Adicionar ao Windows",
+  res_info_label: "Mais informações",
+  res_info_title: "A adicionar uma resolução",
+  res_info_body: "O Windows vai adicionar esta resolução. O seu ecrã pode ficar preto por um momento e depois voltar a ligar. É seguro, não se preocupe. É apenas assim que a resolução é adicionada ao Windows.",
+  add_busy_title: "A adicionar resolução",
+  add_busy_sub: "Aguarde um momento...",
+  add_checking_sub: "A verificar estado...",
+  add_success_title: "Resolução adicionada com sucesso",
+  add_success_body: "{w}x{h} já está disponível no Windows.",
+  add_error_title: "Não foi possível adicionar a resolução",
+  add_error_out_of_range: "O seu monitor não consegue exibir {w}x{h} (fora do intervalo), por isso nada foi adicionado.",
+  add_error_no_edid: "O SnapRes não conseguiu ler os dados do seu monitor, por isso nada foi adicionado.",
+  add_error_no_space: "O seu monitor não tem mais espaço para outra resolução, por isso nada foi adicionado.",
+  add_error_not_applied: "O driver gráfico não aceitou {w}x{h}. Tudo foi restaurado como estava.",
+  add_error_generic: "Algo correu mal. Nada foi alterado.",
+  btn_ok: "OK",
+  shortcut_unavailable: "{w}x{h} ainda não está no Windows. Clique para a adicionar.",
+  custom_not_available: "{w}x{h} ainda não está no Windows. Guarde-a como perfil, passe o rato por cima e clique em Adicionar ao Windows.",
 },
 
 tr: {
@@ -516,10 +665,10 @@ tr: {
   toast_could_not_turn_off: "Sürücü kapatılamadı",
   toast_could_not_turn_on: "Sürücü tekrar açılamadı",
 
-  setup_01_title: "Her çözünürlüğü özel çözünürlük olarak ekleyin",
-  setup_01_body: "Windows yalnızca GPU sürücünüzün zaten bildiği bir çözünürlüğe geçebilir. NVIDIA Denetim Masası, AMD Software veya Intel Graphics Software'i açın ve her gerilmiş çözünürlüğü manuel olarak ekleyin. Orada kayıtlı olduğunda SnapRes anında geçiş yapabilir.",
+  setup_01_title: "Her çözünürlüğü Windows'a ekleyin",
+  setup_01_body: "Windows yalnızca zaten bildiği çözünürlüklere geçebilir. “Kullanılamıyor” olarak işaretlenen her şey tek tıkla eklenebilir: üzerine gelin, “Windows'a ekle”'ye tıklayın ve izin isteğini onaylayın. NVIDIA, AMD ve Intel ile çalışır ve monitörünüzün gösteremeyeceği hiçbir şeyi eklemez.",
   setup_02_title: "GPU ölçeklendirmesini Tam Ekran olarak ayarlayın",
-  setup_02_body: "Aynı panelde ölçeklendirme ayarını bulun ve gerilmiş çözünürlüğün tüm monitörü kaplaması için En Boy Oranı veya Ortalanmış değil, Tam Ekran seçin.",
+  setup_02_body: "Ölçeklendirme modunu otomatik olarak tam ekrana almak için “Fix”e tıklayın. Grafik sürücünüz yeniden başlayacak, bu yüzden ekranınız kararıp tekrar açılabilir. Bu normaldir.\nNVIDIA|“Fix”e tıkladıktan sonra NVIDIA Denetim Masası'nı açın ve ayarın değiştiğini kontrol edin. “Oyunlar ve programlar tarafından ayarlanan ölçeklendirme modunu geçersiz kıl” seçeneğinin işaretli olduğundan emin olun. Değilse elle işaretleyin.|Sonra, bir kez: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|“Fix”e tıklamak yeterlidir, her durumda çalışır.|Sonra, bir kez: “Display settings”, “GPU Scaling” → On.\nIntel|“Fix”e tıklamak yeterlidir, her durumda çalışır.|Sonra, bir kez: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Monitör sürücüsünü kapatın",
   setup_03_body: "Ana ekrandaki çözünürlük düğmelerinin üzerindeki sürücü kartını kullanın. Kapat'a tıklayın, tek bir Windows izin istemini onaylayın, işiniz bitti.",
   setup_04_title: "Oyununuzu pencereli tam ekran ve Doldur olarak ayarlayın",
@@ -543,6 +692,28 @@ tr: {
   save_profile_error_too_large: "Bu, monitörünüzün doğal çözünürlüğünden ({w}x{h}) büyük.",
   save_profile_error_duplicate: "Bu çözünürlük zaten profil olarak kayıtlı.",
   bridge_error_toast: "Bir şeyler ters gitti, konsolu kontrol edin (Ctrl+Shift+I)",
+
+  res_available: "Kullanılabilir",
+  res_unavailable: "Kullanılamıyor",
+  res_checking: "Durum kontrol ediliyor",
+  res_add_to_windows: "Windows'a ekle",
+  res_info_label: "Daha fazla bilgi",
+  res_info_title: "Çözünürlük ekleme",
+  res_info_body: "Windows bu çözünürlüğü eklemek üzere. Ekranınız bir an için kararıp tekrar açılabilir. Bu güvenlidir, endişelenmeyin. Çözünürlük Windows'a bu şekilde eklenir.",
+  add_busy_title: "Çözünürlük ekleniyor",
+  add_busy_sub: "Lütfen biraz bekleyin...",
+  add_checking_sub: "Durum kontrol ediliyor...",
+  add_success_title: "Çözünürlük başarıyla eklendi",
+  add_success_body: "{w}x{h} artık Windows'ta kullanılabilir.",
+  add_error_title: "Çözünürlük eklenemedi",
+  add_error_out_of_range: "Monitörünüz {w}x{h} çözünürlüğünü gösteremiyor (aralık dışı), bu yüzden hiçbir şey eklenmedi.",
+  add_error_no_edid: "SnapRes monitörünüzün bilgilerini okuyamadı, bu yüzden hiçbir şey eklenmedi.",
+  add_error_no_space: "Monitörünüzde başka bir çözünürlük için yer kalmadı, bu yüzden hiçbir şey eklenmedi.",
+  add_error_not_applied: "Ekran kartı sürücünüz {w}x{h} çözünürlüğünü kabul etmedi. Her şey eski haline getirildi.",
+  add_error_generic: "Bir şeyler ters gitti. Hiçbir şey değiştirilmedi.",
+  btn_ok: "Tamam",
+  shortcut_unavailable: "{w}x{h} henüz Windows'ta yok. Eklemek için tıklayın.",
+  custom_not_available: "{w}x{h} henüz Windows'ta yok. Profil olarak kaydedin, üzerine gelin ve Windows'a ekle'ye tıklayın.",
 },
 
 pl: {
@@ -592,10 +763,10 @@ pl: {
   toast_could_not_turn_off: "Nie udało się wyłączyć sterownika",
   toast_could_not_turn_on: "Nie udało się ponownie włączyć sterownika",
 
-  setup_01_title: "Dodaj każdą rozdzielczość jako rozdzielczość niestandardową",
-  setup_01_body: "Windows może przełączyć się tylko na rozdzielczość, którą sterownik GPU już zna. Otwórz Panel sterowania NVIDIA, AMD Software lub Intel Graphics Software i dodaj ręcznie każdą rozciągniętą rozdzielczość. Po zarejestrowaniu jej tam, SnapRes może przełączyć się na nią natychmiast.",
+  setup_01_title: "Dodaj każdą rozdzielczość do Windows",
+  setup_01_body: "Windows może przełączać się tylko na rozdzielczości, które już zna. Wszystko oznaczone jako „Niedostępna” można dodać jednym kliknięciem: najedź kursorem, kliknij „Dodaj do Windows” i zatwierdź prośbę o uprawnienia. Działa z NVIDIA, AMD i Intel i nie doda niczego, czego Twój monitor nie wyświetli.",
   setup_02_title: "Ustaw skalowanie GPU na Pełny ekran",
-  setup_02_body: "W tym samym panelu znajdź ustawienie skalowania i ustaw je na Pełny ekran, nie Proporcje obrazu ani Wyśrodkowane, żeby rozciągnięta rozdzielczość wypełniała cały monitor.",
+  setup_02_body: "Kliknij „Fix”, aby automatycznie ustawić skalowanie na pełny ekran. Sterownik karty graficznej zostanie zrestartowany, więc ekran może zgasnąć i włączyć się ponownie. To normalne.\nNVIDIA|Po kliknięciu „Fix” otwórz Panel sterowania NVIDIA i sprawdź, czy ustawienie się zmieniło. Upewnij się, że opcja „Zastąp tryb skalowania ustawiony przez gry i programy” jest zaznaczona. Jeśli nie, zaznacz ją ręcznie.|Potem, jednorazowo: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Wystarczy kliknąć „Fix”, działa tak czy inaczej.|Potem, jednorazowo: “Display settings”, “GPU Scaling” → On.\nIntel|Wystarczy kliknąć „Fix”, działa tak czy inaczej.|Potem, jednorazowo: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Wyłącz sterownik monitora",
   setup_03_body: "Użyj karty sterownika nad przyciskami rozdzielczości na głównym ekranie. Kliknij Wyłącz, zatwierdź jedno okno uprawnień Windows, i gotowe.",
   setup_04_title: "Ustaw grę na pełny ekran w oknie i Wypełnij",
@@ -619,6 +790,28 @@ pl: {
   save_profile_error_too_large: "To więcej niż natywna rozdzielczość twojego monitora ({w}x{h}).",
   save_profile_error_duplicate: "Ta rozdzielczość jest już zapisana jako profil.",
   bridge_error_toast: "Coś poszło nie tak, sprawdź konsolę (Ctrl+Shift+I)",
+
+  res_available: "Dostępna",
+  res_unavailable: "Niedostępna",
+  res_checking: "Sprawdzanie stanu",
+  res_add_to_windows: "Dodaj do Windows",
+  res_info_label: "Więcej informacji",
+  res_info_title: "Dodawanie rozdzielczości",
+  res_info_body: "Windows zaraz doda tę rozdzielczość. Ekran może na chwilę zgasnąć, a potem włączyć się ponownie. To bezpieczne, nie martw się. Tak właśnie rozdzielczość jest dodawana do Windows.",
+  add_busy_title: "Dodawanie rozdzielczości",
+  add_busy_sub: "Chwileczkę...",
+  add_checking_sub: "Sprawdzanie stanu...",
+  add_success_title: "Rozdzielczość została dodana",
+  add_success_body: "{w}x{h} jest teraz dostępna w Windows.",
+  add_error_title: "Nie udało się dodać rozdzielczości",
+  add_error_out_of_range: "Twój monitor nie obsługuje {w}x{h} (poza zakresem), więc nic nie zostało dodane.",
+  add_error_no_edid: "SnapRes nie mógł odczytać danych Twojego monitora, więc nic nie zostało dodane.",
+  add_error_no_space: "Twój monitor nie ma miejsca na kolejną rozdzielczość, więc nic nie zostało dodane.",
+  add_error_not_applied: "Sterownik karty graficznej nie przyjął {w}x{h}. Wszystko przywrócono do poprzedniego stanu.",
+  add_error_generic: "Coś poszło nie tak. Nic nie zostało zmienione.",
+  btn_ok: "OK",
+  shortcut_unavailable: "{w}x{h} nie ma jeszcze w Windows. Kliknij, aby ją dodać.",
+  custom_not_available: "{w}x{h} nie ma jeszcze w Windows. Zapisz ją jako profil, najedź na nią kursorem i kliknij Dodaj do Windows.",
 },
 
 ru: {
@@ -668,10 +861,10 @@ ru: {
   toast_could_not_turn_off: "Не удалось выключить драйвер",
   toast_could_not_turn_on: "Не удалось снова включить драйвер",
 
-  setup_01_title: "Добавьте каждое разрешение как своё разрешение",
-  setup_01_body: "Windows может переключиться только на разрешение, уже известное драйверу вашей видеокарты. Откройте панель управления NVIDIA, AMD Software или Intel Graphics Software и добавьте вручную каждое растянутое разрешение. После регистрации SnapRes сможет переключаться на него мгновенно.",
+  setup_01_title: "Добавьте каждое разрешение в Windows",
+  setup_01_body: "Windows может переключаться только на разрешения, которые уже знает. Всё, что отмечено как «Недоступно», можно добавить одним щелчком: наведите курсор, нажмите «Добавить в Windows» и подтвердите запрос разрешения. Работает с NVIDIA, AMD и Intel и не добавит ничего, что ваш монитор не может показать.",
   setup_02_title: "Установите масштабирование GPU на Полный экран",
-  setup_02_body: "В той же панели найдите настройку масштабирования и выберите Полный экран, а не Соотношение сторон или По центру, чтобы растянутое разрешение заполняло весь монитор.",
+  setup_02_body: "Нажмите «Fix», чтобы автоматически включить масштабирование на весь экран. Видеодрайвер перезапустится, поэтому экран может погаснуть и снова включиться. Это нормально.\nNVIDIA|После нажатия «Fix» откройте Панель управления NVIDIA и проверьте, что настройка изменилась. Убедитесь, что включено «Переопределить режим масштабирования, заданный играми и программами». Если нет, включите вручную.|Затем, один раз: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Достаточно нажать «Fix», это работает в любом случае.|Затем, один раз: “Display settings”, “GPU Scaling” → On.\nIntel|Достаточно нажать «Fix», это работает в любом случае.|Затем, один раз: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Выключите драйвер монитора",
   setup_03_body: "Используйте карточку драйвера над кнопками разрешений на главном экране. Нажмите Выключить, подтвердите единственный запрос разрешения Windows — и готово.",
   setup_04_title: "Установите в игре оконный полноэкранный режим и Заполнение",
@@ -695,6 +888,28 @@ ru: {
   save_profile_error_too_large: "Это больше нативного разрешения вашего монитора ({w}x{h}).",
   save_profile_error_duplicate: "Это разрешение уже сохранено как профиль.",
   bridge_error_toast: "Что-то пошло не так, проверьте консоль (Ctrl+Shift+I)",
+
+  res_available: "Доступно",
+  res_unavailable: "Недоступно",
+  res_checking: "Проверка состояния",
+  res_add_to_windows: "Добавить в Windows",
+  res_info_label: "Подробнее",
+  res_info_title: "Добавление разрешения",
+  res_info_body: "Windows сейчас добавит это разрешение. Экран может ненадолго стать чёрным, а затем снова включиться. Это безопасно, не волнуйтесь. Именно так разрешение добавляется в Windows.",
+  add_busy_title: "Добавление разрешения",
+  add_busy_sub: "Подождите немного...",
+  add_checking_sub: "Проверка состояния...",
+  add_success_title: "Разрешение успешно добавлено",
+  add_success_body: "{w}x{h} теперь доступно в Windows.",
+  add_error_title: "Не удалось добавить разрешение",
+  add_error_out_of_range: "Ваш монитор не поддерживает {w}x{h} (вне допустимого диапазона), поэтому ничего не добавлено.",
+  add_error_no_edid: "SnapRes не смог прочитать данные вашего монитора, поэтому ничего не добавлено.",
+  add_error_no_space: "На вашем мониторе не осталось места для ещё одного разрешения, поэтому ничего не добавлено.",
+  add_error_not_applied: "Видеодрайвер не принял {w}x{h}. Всё возвращено как было.",
+  add_error_generic: "Что-то пошло не так. Ничего не изменено.",
+  btn_ok: "OK",
+  shortcut_unavailable: "{w}x{h} пока нет в Windows. Нажмите, чтобы добавить.",
+  custom_not_available: "{w}x{h} пока нет в Windows. Сохраните его как профиль, наведите курсор и нажмите Добавить в Windows.",
 },
 
 ar: {
@@ -744,10 +959,10 @@ ar: {
   toast_could_not_turn_off: "تعذر تعطيل التعريف",
   toast_could_not_turn_on: "تعذر إعادة تفعيل التعريف",
 
-  setup_01_title: "أضف كل دقة كدقة مخصصة",
-  setup_01_body: "يمكن لويندوز التبديل فقط إلى دقة يعرفها تعريف كرت الشاشة مسبقًا. افتح لوحة تحكم NVIDIA أو AMD Software أو Intel Graphics Software وأضف كل دقة ممدودة يدويًا. بمجرد تسجيلها هناك، يمكن لـ SnapRes التبديل إليها فورًا.",
+  setup_01_title: "أضف كل دقة إلى Windows",
+  setup_01_body: "يستطيع Windows التبديل فقط إلى الدقات التي يعرفها بالفعل. يمكن إضافة أي دقة مُعلَّمة بأنها “غير متاح” بنقرة واحدة: مرّر المؤشر فوقها، وانقر على “أضف إلى Windows”، ووافق على طلب الإذن. يعمل مع NVIDIA وAMD وIntel ولا يضيف أي شيء لا تستطيع شاشتك عرضه.",
   setup_02_title: "اضبط تحجيم كرت الشاشة على ملء الشاشة",
-  setup_02_body: "في نفس لوحة التحكم، ابحث عن إعداد التحجيم واضبطه على ملء الشاشة، وليس نسبة العرض إلى الارتفاع أو التوسيط، حتى تملأ الدقة الممدودة الشاشة بالكامل.",
+  setup_02_body: "انقر على «Fix» لضبط وضع التحجيم على ملء الشاشة تلقائيًا. سيُعاد تشغيل برنامج تشغيل الرسوميات، لذا قد تصبح الشاشة سوداء ثم تعود للعمل. هذا طبيعي.\nNVIDIA|بعد النقر على «Fix»، افتح لوحة تحكم NVIDIA وتأكد من تغيّر الإعداد. تأكد من تحديد «تجاوز وضع التحجيم المحدد بواسطة الألعاب والبرامج». إن لم يكن محددًا فحدّده يدويًا.|ثم، مرة واحدة: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|يكفي النقر على «Fix» وسيعمل في كل الأحوال.|ثم، مرة واحدة: “Display settings”, “GPU Scaling” → On.\nIntel|يكفي النقر على «Fix» وسيعمل في كل الأحوال.|ثم، مرة واحدة: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "عطّل تعريف الشاشة",
   setup_03_body: "استخدم بطاقة التعريف فوق أزرار الدقة في الشاشة الرئيسية. اضغط تعطيل، وافق على طلب صلاحية ويندوز الوحيد، وانتهى الأمر.",
   setup_04_title: "اضبط اللعبة على وضع نافذة بملء الشاشة وملء الشاشة",
@@ -771,6 +986,28 @@ ar: {
   save_profile_error_too_large: "هذه أكبر من الدقة الأصلية لشاشتك ({w}x{h}).",
   save_profile_error_duplicate: "هذه الدقة محفوظة بالفعل كملف.",
   bridge_error_toast: "حدث خطأ ما، تحقق من وحدة التحكم (Ctrl+Shift+I)",
+
+  res_available: "متاح",
+  res_unavailable: "غير متاح",
+  res_checking: "جارٍ التحقق من الحالة",
+  res_add_to_windows: "أضف إلى Windows",
+  res_info_label: "مزيد من المعلومات",
+  res_info_title: "إضافة دقة",
+  res_info_body: "سيضيف Windows هذه الدقة الآن. قد تصبح شاشتك سوداء للحظة ثم تعود للعمل. هذا آمن، فلا تقلق. هذه هي الطريقة التي تُضاف بها الدقة إلى Windows.",
+  add_busy_title: "جارٍ إضافة الدقة",
+  add_busy_sub: "لحظة من فضلك...",
+  add_checking_sub: "جارٍ التحقق من الحالة...",
+  add_success_title: "تمت إضافة الدقة بنجاح",
+  add_success_body: "أصبحت {w}x{h} متاحة الآن في Windows.",
+  add_error_title: "تعذّرت إضافة الدقة",
+  add_error_out_of_range: "شاشتك لا تستطيع عرض {w}x{h} (خارج النطاق)، لذلك لم تتم إضافة أي شيء.",
+  add_error_no_edid: "لم يتمكن SnapRes من قراءة بيانات شاشتك، لذلك لم تتم إضافة أي شيء.",
+  add_error_no_space: "لا توجد مساحة كافية في شاشتك لدقة إضافية، لذلك لم تتم إضافة أي شيء.",
+  add_error_not_applied: "لم يقبل تعريف الرسوميات {w}x{h}. تمت إعادة كل شيء كما كان.",
+  add_error_generic: "حدث خطأ ما. لم يتم تغيير أي شيء.",
+  btn_ok: "حسنًا",
+  shortcut_unavailable: "{w}x{h} غير موجودة في Windows بعد. انقر عليها لإضافتها.",
+  custom_not_available: "{w}x{h} غير موجودة في Windows بعد. احفظها كملف تعريف، ثم مرّر المؤشر فوقها وانقر على أضف إلى Windows.",
 },
 
 lv: {
@@ -820,10 +1057,10 @@ lv: {
   toast_could_not_turn_off: "Neizdevās izslēgt draiveri",
   toast_could_not_turn_on: "Neizdevās atkal ieslēgt draiveri",
 
-  setup_01_title: "Pievienojiet katru izšķirtspēju kā pielāgotu izšķirtspēju",
-  setup_01_body: "Windows var pārslēgties tikai uz izšķirtspēju, ko jūsu GPU draiveris jau zina. Atveriet NVIDIA vadības paneli, AMD Software vai Intel Graphics Software un pievienojiet katru izstiepto izšķirtspēju manuāli. Kad tā tur reģistrēta, SnapRes var uz to pārslēgties uzreiz.",
+  setup_01_title: "Pievienojiet katru izšķirtspēju sistēmai Windows",
+  setup_01_body: "Windows var pārslēgties tikai uz izšķirtspējām, ko tā jau pazīst. Visu, kas atzīmēts kā „Nav pieejama“, var pievienot ar vienu klikšķi: uzvediet kursoru virsū, noklikšķiniet uz „Pievienot Windows“ un apstipriniet atļaujas pieprasījumu. Darbojas ar NVIDIA, AMD un Intel un nepievieno neko, ko jūsu monitors nevar attēlot.",
   setup_02_title: "Iestatiet GPU mērogošanu uz Pilnekrāna",
-  setup_02_body: "Tajā pašā panelī atrodiet mērogošanas iestatījumu un iestatiet to uz Pilnekrāna, nevis Malu attiecība vai Centrēts, lai izstieptā izšķirtspēja aizpildītu visu monitoru.",
+  setup_02_body: "Noklikšķiniet uz „Fix“, lai automātiski iestatītu mērogošanu pilnekrāna režīmā. Grafikas draiveris tiks restartēts, tāpēc ekrāns var kļūt melns un atkal ieslēgties. Tas ir normāli.\nNVIDIA|Pēc klikšķa uz „Fix“ atveriet NVIDIA vadības paneli un pārbaudiet, vai iestatījums mainījies. Pārliecinieties, ka ir atzīmēts „Ignorēt spēļu un programmu iestatīto mērogošanas režīmu“. Ja nav, atzīmējiet manuāli.|Pēc tam, vienu reizi: “Adjust desktop size and position”, “Perform scaling on” → “GPU”.\nAMD|Pietiek ar klikšķi uz „Fix“, tas darbojas jebkurā gadījumā.|Pēc tam, vienu reizi: “Display settings”, “GPU Scaling” → On.\nIntel|Pietiek ar klikšķi uz „Fix“, tas darbojas jebkurā gadījumā.|Pēc tam, vienu reizi: “Display”, “General”, “Scaling” → “Scale full screen”.",
   setup_03_title: "Izslēdziet monitora draiveri",
   setup_03_body: "Izmantojiet draivera karti virs izšķirtspējas pogām galvenajā ekrānā. Noklikšķiniet Izslēgt, apstipriniet vienīgo Windows atļaujas pieprasījumu, un viss gatavs.",
   setup_04_title: "Iestatiet spēli uz logu pilnekrānā un Aizpildīt",
@@ -847,22 +1084,56 @@ lv: {
   save_profile_error_too_large: "Tas ir lielāks par jūsu monitora dabisko izšķirtspēju ({w}x{h}).",
   save_profile_error_duplicate: "Šī izšķirtspēja jau ir saglabāta kā profils.",
   bridge_error_toast: "Kaut kas nogāja greizi, pārbaudiet konsoli (Ctrl+Shift+I)",
+
+  res_available: "Pieejama",
+  res_unavailable: "Nav pieejama",
+  res_checking: "Pārbauda statusu",
+  res_add_to_windows: "Pievienot Windows",
+  res_info_label: "Vairāk informācijas",
+  res_info_title: "Izšķirtspējas pievienošana",
+  res_info_body: "Windows drīz pievienos šo izšķirtspēju. Ekrāns uz brīdi var kļūt melns un tad atkal ieslēgties. Tas ir droši, neuztraucieties. Tieši tā izšķirtspēja tiek pievienota sistēmai Windows.",
+  add_busy_title: "Izšķirtspēja tiek pievienota",
+  add_busy_sub: "Uzgaidiet brīdi...",
+  add_checking_sub: "Pārbauda statusu...",
+  add_success_title: "Izšķirtspēja veiksmīgi pievienota",
+  add_success_body: "{w}x{h} tagad ir pieejama sistēmā Windows.",
+  add_error_title: "Neizdevās pievienot izšķirtspēju",
+  add_error_out_of_range: "Jūsu monitors nevar attēlot {w}x{h} (ārpus diapazona), tāpēc nekas netika pievienots.",
+  add_error_no_edid: "SnapRes nevarēja nolasīt jūsu monitora datus, tāpēc nekas netika pievienots.",
+  add_error_no_space: "Jūsu monitorā vairs nav vietas vēl vienai izšķirtspējai, tāpēc nekas netika pievienots.",
+  add_error_not_applied: "Jūsu grafikas draiveris nepieņēma {w}x{h}. Viss tika atjaunots, kā bija.",
+  add_error_generic: "Kaut kas nogāja greizi. Nekas netika mainīts.",
+  btn_ok: "Labi",
+  shortcut_unavailable: "{w}x{h} vēl nav sistēmā Windows. Noklikšķiniet, lai to pievienotu.",
+  custom_not_available: "{w}x{h} vēl nav sistēmā Windows. Saglabājiet to kā profilu, uzvediet kursoru virsū un noklikšķiniet uz Pievienot Windows.",
 },
 };
 
-// ---- translation engine ----
 (function () {
   var DICT = window.SNAPRES_APP_I18N;
   var LANGS = window.SNAPRES_APP_LANGS;
+  var lang = "en";
+
+  try {
+    var stored = localStorage.getItem("snapres-lang");
+    if (stored && DICT[stored]) lang = stored;
+  } catch (_) {}
 
   function currentLang() {
-    return localStorage.getItem("snapres-lang") || "en";
+    return lang;
+  }
+
+  function setLang(code) {
+    if (!DICT[code]) return;
+    lang = code;
+    try {
+      localStorage.setItem("snapres-lang", code);
+    } catch (_) {}
   }
 
   function t(key, params) {
-    var lang = currentLang();
-    var d = DICT[lang] || DICT.en;
-    var str = d[key] != null ? d[key] : (DICT.en[key] != null ? DICT.en[key] : key);
+    var dict = DICT[lang] || DICT.en;
+    var str = dict[key] != null ? dict[key] : DICT.en[key] != null ? DICT.en[key] : key;
     if (params) {
       Object.keys(params).forEach(function (k) {
         str = str.split("{" + k + "}").join(params[k]);
@@ -871,5 +1142,5 @@ lv: {
     return str;
   }
 
-  window.SnapResI18N = { t: t, currentLang: currentLang, LANGS: LANGS };
+  window.SnapResI18N = { t: t, currentLang: currentLang, setLang: setLang, LANGS: LANGS };
 })();
