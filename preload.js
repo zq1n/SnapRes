@@ -4,7 +4,6 @@ contextBridge.exposeInMainWorld('snapres', {
   applyResolution: (w, h) => ipcRenderer.invoke('apply-resolution', w, h),
   setValorantOnly: (enabled) => ipcRenderer.invoke('valorant-switch-enabled', enabled),
   selectStretch: (w, h) => ipcRenderer.invoke('valorant-switch-select', w, h),
-  applyDesktopResolution: (w, h) => ipcRenderer.invoke('valorant-desktop-resolution', w, h),
   onValorantStatus: (callback) => {
     const listener = (_event, state) => callback(state);
     ipcRenderer.on('valorant-switch-status', listener);

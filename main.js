@@ -5,97 +5,27 @@ const { NativeHost, defaultCacheDir } = require('./lib/native-host');
 const { runScript, runStreaming } = require('./lib/powershell');
 const { planResolution, planRemoval, nativeMode } = require('./lib/edid');
 const { ValorantSwitch } = require('./lib/valorant-switch');
-const { prepareWithWindow } = require('./lib/automatic-return');
 
-if (process.platform === 'win32') app.setAppUserModelId('com.bku.snapres');
 const gotLock = app.requestSingleInstanceLock();
 const host = new NativeHost(defaultCacheDir());
 
 let mainWindow = null;
 let addInFlight = false;
 let focusTimer = null;
-let focusPolling = false;
-let displayRevision = 0;
 let quitting = false;
-let autoReturnInFlight = false;
 const valorantSwitch = new ValorantSwitch(host, (state) => {
-  if (state.enabled && state.target) scheduleFocusPoll();
-  else if (focusTimer) { clearTimeout(focusTimer); focusTimer = null; }
   if (mainWindow && !mainWindow.isDestroyed() && !mainWindow.webContents.isDestroyed())
     mainWindow.webContents.send('valorant-switch-status', state);
-}, focusedSnapResHandle, () => setImmediate(() => returnAutomatically().catch(() => {})));
-
-function focusedSnapResHandle() {
-  if (!mainWindow || mainWindow.isDestroyed() || !mainWindow.isFocused()) return null;
-  const handle = mainWindow.getNativeWindowHandle();
-  return handle.length === 8 ? handle.readBigInt64LE().toString() : String(handle.readUInt32LE());
-}
-
-function showSnapRes() {
-  if (!mainWindow || mainWindow.isDestroyed()) return;
-  if (mainWindow.isMinimized()) mainWindow.restore();
-  mainWindow.show();
-  mainWindow.focus();
-}
-
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function scheduleFocusPoll(delay = 0) {
-  if (quitting || !valorantSwitch.enabled || !valorantSwitch.target || focusTimer || focusPolling) return;
-  focusTimer = setTimeout(pollFocus, delay);
-}
-
-async function pollFocus() {
-  focusTimer = null;
-  focusPolling = true;
-  try {
-    if (!addInFlight && !autoReturnInFlight) await valorantSwitch.tick();
-  } catch (_) {
-  } finally {
-    focusPolling = false;
-    scheduleFocusPoll(valorantSwitch.active ? 150 : 200);
-  }
-}
-
-async function returnAutomatically() {
-  if (autoReturnInFlight || quitting || !valorantSwitch.enabled || !valorantSwitch.target || !mainWindow) return;
-  const win = mainWindow;
-  if (win.isDestroyed()) return;
-  autoReturnInFlight = true;
-  try {
-    const attempt = () => prepareWithWindow({
-      window: win,
-      isEnabled: () => !quitting && valorantSwitch.enabled && Boolean(valorantSwitch.target),
-      getForeground: () => host.focusState(),
-      prepare: (activate, ensureFocused) => valorantSwitch.returnToValorant(
-        activate, undefined, true, { ensureFocused, revision: () => displayRevision }
-      ),
-      activateGame: async (ensureFocused) => {
-        let result;
-        try { result = await host.activateValorant(); } catch (_) {}
-        if (result === 'activated' || result === 'not_found') return result;
-        // A fresh child can sometimes obtain focus when the persistent host cannot.
-        if (!(await ensureFocused())) return 'cancelled';
-        return runScript('return-to-valorant.ps1', [], 10000);
-      },
-      wait,
-    });
-    try { if (await attempt()) return; } catch (_) {}
-    await wait(500);
-    if (!win.isDestroyed() && valorantSwitch.enabled) {
-      try { await attempt(); } catch (_) {}
-    }
-  } finally {
-    autoReturnInFlight = false;
-    scheduleFocusPoll();
-  }
-}
+});
 
 if (!gotLock) {
   app.quit();
 } else {
+  host.start();
   app.on('second-instance', () => {
-    showSnapRes();
+    if (!mainWindow) return;
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.focus();
   });
 }
 
@@ -107,8 +37,7 @@ function createWindow() {
     minHeight: 560,
     backgroundColor: '#08090b',
     show: false,
-    icon: path.join(__dirname, 'build/icon.ico')
-      .replace(`${path.sep}app.asar${path.sep}`, `${path.sep}app.asar.unpacked${path.sep}`),
+    icon: path.join(__dirname, 'build/icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -147,13 +76,10 @@ function createWindow() {
 
 app.whenReady().then(() => {
   if (gotLock) {
-    const { screen } = require('electron');
-    const displayChanged = () => { displayRevision++; };
-    screen.on('display-metrics-changed', displayChanged);
-    screen.on('display-added', displayChanged);
-    screen.on('display-removed', displayChanged);
     createWindow();
-    scheduleFocusPoll();
+    focusTimer = setInterval(() => {
+      if (!addInFlight) valorantSwitch.tick().catch(() => {});
+    }, 450);
   }
 });
 
@@ -170,7 +96,7 @@ app.on('before-quit', (event) => {
   if (quitting || !gotLock) return;
   event.preventDefault();
   quitting = true;
-  clearTimeout(focusTimer);
+  clearInterval(focusTimer);
   valorantSwitch.shutdown().finally(() => app.quit());
 });
 
@@ -209,15 +135,6 @@ ipcMain.handle('valorant-switch-select', (_event, width, height) => {
   const h = toDimension(height);
   if (w === null || h === null) return { ok: false, ...valorantSwitch.state() };
   return valorantSwitch.select(w, h);
-});
-ipcMain.handle('valorant-desktop-resolution', async (_event, width, height) => {
-  const w = toDimension(width);
-  const h = toDimension(height);
-  if (w === null || h === null) return { ok: false };
-  try {
-    const result = await valorantSwitch.desktopApply(w, h);
-    return { ok: result.code === 0, ...result, ...valorantSwitch.state() };
-  } catch (_) { return { ok: false }; }
 });
 
 ipcMain.handle('get-display-context', async () => {

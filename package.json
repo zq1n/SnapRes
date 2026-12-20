@@ -1,22 +1,19 @@
 {
   "name": "snapres",
-  "version": "2.1.10",
+  "version": "2.1.0",
   "description": "Instant resolution switching for stretched res",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder",
-    "test": "node --test test/automatic-return.test.js test/valorant-switch.test.js test/setup-notes.test.js"
+    "dist": "electron-builder"
   },
   "devDependencies": {
     "electron": "^31.7.7",
-    "electron-builder": "^24.13.3",
-    "rcedit": "4.0.1"
+    "electron-builder": "^24.13.3"
   },
   "build": {
     "appId": "com.bku.snapres",
     "productName": "SnapRes",
-    "afterPack": "./build/patch-windows-icon.cjs",
     "files": [
       "main.js",
       "preload.js",
@@ -25,11 +22,7 @@
       "native/**/*",
       "app/**/*"
     ],
-    "asar": true,
-    "asarUnpack": [
-      "native/**/*",
-      "build/icon.ico"
-    ],
+    "asar": false,
     "win": {
       "target": "nsis",
       "signAndEditExecutable": false,
@@ -37,10 +30,6 @@
     },
     "nsis": {
       "oneClick": false,
-      "differentialPackage": false,
-      "useZip": true,
-      "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico",
       "allowToChangeInstallationDirectory": true
     }
   },
